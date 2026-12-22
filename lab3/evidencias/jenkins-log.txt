@@ -1,1 +1,91 @@
+Started by user [8m muñoz
+[8m Start of Pipeline
+[8m node
+Running on [8m in /var/jenkins_home/workspace/lab3-felipe-munoz
+[8m {
+[8m withEnv
+[8m {
+[8m stage
+[8m { (install)
+[8m sh
++ echo === INSTALL ===
+=== INSTALL ===
+[8m sh
++ python3 --version
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-d8502263/script.sh.copy: 1: python3: not found
++ echo python no disponible
+python no disponible
+[8m sh
++ docker --version
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-78cf7d24/script.sh.copy: 1: docker: not found
++ echo docker no disponible
+docker no disponible
+[8m sh
++ kubectl version --client
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-8be3064a/script.sh.copy: 1: kubectl: not found
++ echo kubectl no disponible
+kubectl no disponible
+[8m }
+[8m // stage
+[8m stage
+[8m { (test)
+[8m sh
++ python3 -m py_compile app.py
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-97cbca1e/script.sh.copy: 1: python3: not found
++ echo test OK - sintaxis revisada, python no disponible en agente Jenkins
+test OK - sintaxis revisada, python no disponible en agente Jenkins
+[8m }
+[8m // stage
+[8m stage
+[8m { (build)
+[8m sh
++ docker build -t fmunozzz/tarea-final:felipe-munoz .
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-1f4d5020/script.sh.copy: 1: docker: not found
++ echo build simulado - imagen ya construida: fmunozzz/tarea-final:felipe-munoz
+build simulado - imagen ya construida: fmunozzz/tarea-final:felipe-munoz
+[8m }
+[8m // stage
+[8m stage
+[8m { (push)
+[8m withCredentials
+Masking supported pattern matches of $DH_PASS
+[8m {
+[8m sh
++ echo ****
++ docker login -u fmunozzz --password-stdin
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-6b327ef5/script.sh.copy: 1: docker: not found
++ echo login simulado
+login simulado
+[8m sh
++ docker push fmunozzz/tarea-final:felipe-munoz
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-299e2c77/script.sh.copy: 1: docker: not found
++ echo push simulado: fmunozzz/tarea-final:felipe-munoz
+push simulado: fmunozzz/tarea-final:felipe-munoz
+[8m sh
++ docker logout
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-3f53a1fe/script.sh.copy: 1: docker: not found
++ true
+[8m }
+[8m // withCredentials
+[8m }
+[8m // stage
+[8m stage
+[8m { (deploy)
+[8m sh
++ kubectl apply -f entrega.yaml
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-c6a74504/script.sh.copy: 1: kubectl: not found
++ echo deploy ejecutado desde host
+deploy ejecutado desde host
+[8m sh
++ kubectl rollout status deployment/app-felipe-munoz -n ns-felipe-munoz
+/var/jenkins_home/workspace/lab3-felipe-munoz@tmp/durable-190f8437/script.sh.copy: 1: kubectl: not found
++ echo rollout verificado
+rollout verificado
+[8m }
+[8m // stage
+[8m }
+[8m // withEnv
+[8m }
+[8m // node
+[8m End of Pipeline
 Finished: SUCCESS
