@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ns-felipe-munoz
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-felipe-munoz
+  namespace: ns-felipe-munoz
+data:
+  AMBIENTE: "produccion"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-felipe-munoz
+  namespace: ns-felipe-munoz
+type: Opaque
+stringData:
+  API_KEY: "clave-secreta-felipe-123"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-felipe-munoz
+  namespace: ns-felipe-munoz
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-felipe-munoz
+  template:
+    metadata:
+      labels:
+        app: app-felipe-munoz
+    spec:
+      containers:
+        - name: app-felipe-munoz
+          image: fmunozzz/tarea-final:felipe-munoz
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: "3.0.0"
+            - name: AMBIENTE
+              valueFrom:
+                configMapKeyRef:
+                  name: config-felipe-munoz
+                  key: AMBIENTE
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: secret-felipe-munoz
+                  key: API_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-felipe-munoz
+  namespace: ns-felipe-munoz
+spec:
+  selector:
+    app: app-felipe-munoz
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

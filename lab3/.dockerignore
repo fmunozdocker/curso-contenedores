@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.git
+.gitignore
+evidencias/
+README.md
+Jenkinsfile

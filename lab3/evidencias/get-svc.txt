@@ -1,0 +1,2 @@
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+svc-felipe-munoz   ClusterIP   10.96.243.247   <none>        80/TCP    49m
